@@ -72,7 +72,7 @@ final class LinesUITests: XCTestCase {
         let largeFontSize = 40.0
         try XCTSkipIf(true, "showView has empty implementation on WatchKit")
 #endif
-        
+
         let baseSizeExpectation = expectation(description: #function)
         showView(
             dot
@@ -81,7 +81,7 @@ final class LinesUITests: XCTestCase {
                     baseSizeExpectation.fulfill()
                 }
         )
-        
+
         let largeSizeExpectation = expectation(description: "large\(#function)")
         showView(
             dot
@@ -93,7 +93,7 @@ final class LinesUITests: XCTestCase {
                     largeSizeExpectation.fulfill()
                 }
         )
-        
+
         waitForExpectations(timeout: 1)
     }
 

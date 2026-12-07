@@ -10,7 +10,7 @@ import WMATA
 
 /// Functions to return the WMATA standard font.
 public extension Font {
-    
+
     /// The WMATA standard font with the given style. The WMATA style guide stipulates the use of Helvetica Neue.
     /// Note that station signage uses multiple variations of Helvetica for different signage.
     /// - Parameters:
