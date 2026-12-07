@@ -86,7 +86,8 @@ extension Line: @retroactive Comparable {
 
     /// Sort an array of ``Line`` by the order shown in the Metrorail map legend.
     public static func < (lhs: Line, rhs: Line) -> Bool {
-        allCases.firstIndex(of: lhs)! < allCases.firstIndex(of: rhs)!
+        // a line missing from allCases sorts last instead of crashing
+        (allCases.firstIndex(of: lhs) ?? allCases.endIndex) < (allCases.firstIndex(of: rhs) ?? allCases.endIndex)
     }
 }
 
