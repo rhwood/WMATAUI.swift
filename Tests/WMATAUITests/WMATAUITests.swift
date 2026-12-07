@@ -48,7 +48,11 @@ final class WMATAUITests: XCTestCase {
     }
 
     func testRoundelImage() throws {
-        let roundel = WMATAUI.roundel(image: Image(systemName: "tram.fill"), color: .green, textColor: .pink, style: .body, factor: 0.5)
+        let roundel = WMATAUI.roundel(image: Image(systemName: "tram.fill"),
+                                      color: .green,
+                                      textColor: .pink,
+                                      style: .body,
+                                      factor: 0.5)
         let zStack = try roundel.inspect().zStack()
         let dot = try zStack.image(0)
         XCTAssertEqual(try dot.actualImage().name(), "circle.fill")

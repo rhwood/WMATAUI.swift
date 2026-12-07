@@ -23,6 +23,10 @@ When running several destinations in parallel, give each its own `-derivedDataPa
 
 Docs: `swift package generate-documentation --target WMATAUI --include-extended-types`.
 
+Lint: run `swiftlint` from the repo root before committing, and don't add new warnings. Neither CI nor
+pre-commit runs it. `.build` and `.swiftpm` are excluded in `.swiftlint.yml`; without that exclusion SwiftLint
+also lints every fetched dependency.
+
 ## Platform support
 
 Minimums in `Package.swift`: iOS 15, macOS 12, Mac Catalyst 15, tvOS 15, watchOS 8, visionOS 1. Keep the
@@ -40,8 +44,7 @@ Platform-specific behavior to keep in mind:
 - `Line.newStyle` uses the single-letter line names introduced 22 June 2025. Don't revert to two-letter codes.
 - `Line` gets a retroactive `Comparable` conformance from `Line.allCases` (map legend order).
 - Use `#Preview` macros, not `PreviewProvider` structs. Previews in `PreviewProvider` count against coverage.
-- SwiftLint config is in `.swiftlint.yml` (defaults plus URL-tolerant line length and `id` allowed).
-- pre-commit runs gitleaks, end-of-file-fixer, and trailing-whitespace.
+- SwiftLint config is in `.swiftlint.yml` (defaults plus URL-tolerant line length and `id` allowed).- pre-commit runs gitleaks, end-of-file-fixer, and trailing-whitespace.
 
 ## Tests
 
