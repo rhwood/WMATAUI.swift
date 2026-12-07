@@ -17,4 +17,4 @@ SwiftUI to accompany [WMATA.swift](https://github.com/emma-k-alexandra/WMATA.swi
 - visionOS 1.0 or newer
 - watchOS 8.0 or newer
 
-This has not been funtionally tested on visionOS or watchOS.
+This has not been functionally tested on visionOS or watchOS.

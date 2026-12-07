@@ -42,9 +42,23 @@ Platform-specific behavior to keep in mind:
 
 - Colors use `Color(.sRGB, red: n / 255, ...)`. Every non-0/1 component must be divided by 255.
 - `Line.newStyle` uses the single-letter line names introduced 22 June 2025. Don't revert to two-letter codes.
-- `Line` gets a retroactive `Comparable` conformance from `Line.allCases` (map legend order).
+- `Line` gets a retroactive `Comparable` conformance from `Line.allCases` (map legend order). Avoid force
+  unwraps; a line missing from `allCases` sorts last.
 - Use `#Preview` macros, not `PreviewProvider` structs. Previews in `PreviewProvider` count against coverage.
-- SwiftLint config is in `.swiftlint.yml` (defaults plus URL-tolerant line length and `id` allowed).- pre-commit runs gitleaks, end-of-file-fixer, and trailing-whitespace.
+- SwiftLint config is in `.swiftlint.yml`: defaults, plus `.build`/`.swiftpm` excluded, URL-tolerant line length,
+  `id` allowed as an identifier, and `cyclomatic_complexity` ignoring `switch` cases. Prefer config changes or
+  `disable:next`/`disable:this` over blanket `swiftlint:disable` comments.
+- pre-commit runs gitleaks, end-of-file-fixer, and trailing-whitespace.
+
+## Documentation
+
+DocC builds with no warnings; keep it that way. When writing ``` ``symbol`` ``` links:
+- Separate path components with `/`, not `.` (``` ``WMATA/Line`` ```, not ``` ``WMATA.Line`` ```).
+- Extended types are under their defining module: ``` ``SwiftUICore/Color`` ```, ``` ``SwiftUICore/Font`` ```,
+  ``` ``WMATA/Line`` ```, ``` ``AppKit/NSFont/TextStyle`` ```. `Color` and `Font` are in SwiftUICore, not SwiftUI.
+- Types without a page in this archive (standard library, `Font.TextStyle`, `UIFont` types in macOS-built docs,
+  members accessed through the `WMATAUIFont` typealias) can't be linked; use code font instead.
+- Document parameters by their internal name (`relativeTo style:` is documented as `- style:`).
 
 ## Tests
 
