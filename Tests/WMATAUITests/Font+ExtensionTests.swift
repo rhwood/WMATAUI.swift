@@ -23,4 +23,14 @@ final class FontExtensionTests: XCTestCase {
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.title2), WMATAUIFont.TextStyle.title2)
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.title3), WMATAUIFont.TextStyle.title3)
     }
+
+    #if os(visionOS)
+    // extraLargeTitle and extraLargeTitle2 exist only on visionOS and fall back to body
+    func testWithFallsBackToBody() {
+        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.extraLargeTitle),
+                       WMATAUIFont.TextStyle.body)
+        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.extraLargeTitle2),
+                       WMATAUIFont.TextStyle.body)
+    }
+    #endif
 }
