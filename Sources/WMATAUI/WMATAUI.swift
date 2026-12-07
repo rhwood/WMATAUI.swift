@@ -92,44 +92,38 @@ public struct WMATAUI {
     }
 }
 
-@available(iOS 14.0, *)
-@available(macCatalyst 14.0, *)
-@available(macOS 11.0, *)
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        let style = Font.TextStyle.largeTitle
-        let image = Image(systemName: "tram.fill")
-        VStack {
-            HStack {
-                WMATAUI.roundel(text: "M", color: .purple, textColor: .white, style: style)
-                Text("Text Fits").font(.metroFont(style))
-            }
-            HStack {
-                WMATAUI.roundel(text: "WM", color: .purple, textColor: .white, style: style)
-                Text("Text To Long").font(.metroFont(style))
-            }
-            HStack {
-                WMATAUI.roundel(image: image, color: .purple, textColor: .white, style: style)
-                Text("System Image").font(.metroFont(style))
-            }
-            Text("Different Colors:")
-            HStack {
-                WMATAUI.roundel(image: image, color: .gray, textColor: .purple, style: style)
-                WMATAUI.roundel(image: image, color: .white, textColor: .green, style: style)
-                WMATAUI.roundel(image: image, color: .green, textColor: .white, style: style)
-                WMATAUI.roundel(image: image, color: .green, textColor: .black, style: style)
-            }
-            HStack {
-                WMATAUI.roundel(text: "M", color: .purple, textColor: .white, style: style)
-                Text("Huge Text").font(.metroFont(style))
-            }
-            .environment(\.sizeCategory, .accessibilityExtraExtraExtraLarge)
-            HStack {
-                WMATAUI.roundel(text: "M", color: .purple, textColor: .white, style: .caption)
-                Text("Tiny Text").font(.metroFont(.caption))
-            }
-            .environment(\.sizeCategory, .extraSmall)
+#Preview {
+    let style = Font.TextStyle.largeTitle
+    let image = Image(systemName: "tram.fill")
+    VStack {
+        HStack {
+            WMATAUI.roundel(text: "M", color: .purple, textColor: .white, style: style)
+            Text("Text Fits").font(.metroFont(style))
         }
-        
+        HStack {
+            WMATAUI.roundel(text: "WM", color: .purple, textColor: .white, style: style)
+            Text("Text To Long").font(.metroFont(style))
+        }
+        HStack {
+            WMATAUI.roundel(image: image, color: .purple, textColor: .white, style: style)
+            Text("System Image").font(.metroFont(style))
+        }
+        Text("Different Colors:")
+        HStack {
+            WMATAUI.roundel(image: image, color: .gray, textColor: .purple, style: style)
+            WMATAUI.roundel(image: image, color: .white, textColor: .green, style: style)
+            WMATAUI.roundel(image: image, color: .green, textColor: .white, style: style)
+            WMATAUI.roundel(image: image, color: .green, textColor: .black, style: style)
+        }
+        HStack {
+            WMATAUI.roundel(text: "M", color: .purple, textColor: .white, style: style)
+            Text("Huge Text").font(.metroFont(style))
+        }
+        .environment(\.sizeCategory, .accessibilityExtraExtraExtraLarge)
+        HStack {
+            WMATAUI.roundel(text: "M", color: .purple, textColor: .white, style: .caption)
+            Text("Tiny Text").font(.metroFont(.caption))
+        }
+        .environment(\.sizeCategory, .extraSmall)
     }
 }
