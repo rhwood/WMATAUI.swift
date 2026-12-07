@@ -17,7 +17,6 @@ public struct WMATAUI {
     ///   - style: The style to match.
     ///   - factor: Optional factor to multiply the point size of the style by; defaults to `0.9`.
     /// - Returns: A circle in in the given color sized to match the text style.
-    @available(macOS 11.0, iOS 14.0, *)
     public static func dot(color: Color, style: Font.TextStyle, factor: CGFloat = 0.9) -> some View {
         Image(systemName: "circle.fill")
             .foregroundColor(color)
@@ -36,9 +35,6 @@ public struct WMATAUI {
     ///    - style: The style to match.
     ///    - factor: Optional factor to multiply the point size of the style by; defaults to `1.0`.
     /// - Returns: A circle in in the given color sized to match the text style with the given text in a smaller size.
-    @available(iOS 14.0, *)
-    @available(macCatalyst 14.0, *)
-    @available(macOS 11.0, *)
     public static func roundel<S: StringProtocol>(text: S,
                                                   color: Color,
                                                   textColor: Color,
@@ -62,9 +58,6 @@ public struct WMATAUI {
     ///    - style: The style to match.
     ///    - factor: Optional factor to multiply the point size of the style by; defaults to `1.0`.
     /// - Returns: A circle in in the given color sized to match the text style with the given image in a smaller size.
-    @available(iOS 14.0, *)
-    @available(macCatalyst 14.0, *)
-    @available(macOS 11.0, *)
     public static func roundel(image: Image,
                                color: Color,
                                textColor: Color,
@@ -91,9 +84,6 @@ public struct WMATAUI {
     ///    - contentFactor: Optional factor to multiply the size of the image or text inside the roundel by;
     ///      defaults to `0.5`.
     /// - Returns: A circle in in the given color sized to match the text style with the given view in a smaller size.
-    @available(iOS 14.0, *)
-    @available(macCatalyst 14.0, *)
-    @available(macOS 11.0, *)
     private static func roundel<Content: View>(view: Content,
                                                color: Color,
                                                textColor: Color,

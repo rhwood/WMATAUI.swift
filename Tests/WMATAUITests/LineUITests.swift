@@ -7,7 +7,6 @@ import WMATA
 import ViewInspector
 @testable import WMATAUI
 
-@available(macOS 11.0, iOS 14.0, *)
 final class LinesUITests: XCTestCase {
 
     func testNewStyle() {
@@ -97,8 +96,6 @@ final class LinesUITests: XCTestCase {
         waitForExpectations(timeout: 1)
     }
 
-    @available(iOS 14.0, *)
-    @available(macCatalyst 14.0, *)
     func testRoundel() throws {
         let roundel = Line.red.roundel(style: .headline)
         let text = try roundel.inspect().find(text: Line.red.newStyle)

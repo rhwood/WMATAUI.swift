@@ -64,7 +64,6 @@ public extension Line {
     ///   - style: The style to match.
     ///   - factor: Optional factor to multiply the point size of the style by, defaults to 0.9.
     /// - Returns: A circle in in the color of this line sized to match the text style.
-    @available(macOS 11.0, iOS 14.0, *)
     func dot(style: Font.TextStyle, factor: CGFloat = 0.9) -> some View {
         WMATAUI.dot(color: self.color, style: style, factor: factor)
     }
@@ -77,9 +76,6 @@ public extension Line {
     ///   - factor: Optional factor to multiply the point size of the style by; defaults to `1.0`.
     /// - Returns: A circle in the color of this line sized to match the text style
     ///   with the line code in a smaller text size.
-    @available(iOS 14.0, *)
-    @available(macCatalyst 14.0, *)
-    @available(macOS 11.0, *)
     func roundel(style: Font.TextStyle, factor: CGFloat = 1.0) -> some View {
         WMATAUI.roundel(text: self.newStyle, color: self.color, textColor: self.textColor, style: style, factor: factor)
     }

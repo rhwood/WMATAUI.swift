@@ -2,8 +2,6 @@ import XCTest
 import SwiftUI
 @testable import WMATAUI
 
-@available(iOS 14.0, *)
-@available(macCatalyst 14.0, *)
 final class FontExtensionTests: XCTestCase {
 
     func testWith() {

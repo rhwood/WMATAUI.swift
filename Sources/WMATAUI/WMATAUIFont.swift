@@ -17,7 +17,6 @@ public typealias WMATAUIFont = UIFont
 import SwiftUI
 
 /// Extension of `WMATAUIFont.TextStyle`
-@available(macOS 11.0, *)
 public extension WMATAUIFont.TextStyle {
 
     /// Convert a `Font.TextStyle` to a `NSFont.TextStyle` (on macOS) or `UIFont.TextStyle`
