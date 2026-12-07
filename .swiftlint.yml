@@ -9,6 +9,11 @@ excluded:
 line_length:
   ignores_urls: true
 
+# don't count switch cases, so switch-based mappings
+# (e.g. WMATAUIFont.TextStyle.with(textStyle:)) aren't flagged as complex:
+cyclomatic_complexity:
+  ignores_case_statements: true
+
 # ignore id in identifier name length rules:
 identifier_name:
   excluded: # excluded via string array

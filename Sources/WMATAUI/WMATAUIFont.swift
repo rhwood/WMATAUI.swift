@@ -20,8 +20,6 @@ import SwiftUI
 @available(macOS 11.0, *)
 public extension WMATAUIFont.TextStyle {
 
-    // rule triggered by tvOS macro, so disabling
-    // swiftlint:disable cyclomatic_complexity
     /// Convert a `Font.TextStyle` to a `NSFont.TextStyle` (on macOS) or `UIFont.TextStyle`
     /// (on everything else including macOS Catalyst).
     ///
