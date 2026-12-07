@@ -62,7 +62,8 @@ class ColorExtensionTests: XCTestCase {
 
     func testMetroSecondaryOrange() {
     // Secondary palette Orange Pantone 172c from Brand and Style Guidelines 3/2018
-    XCTAssertEqual(Color.metroSecondaryOrange, Color(.sRGB, red: 250 / 255, green: 70 / 255, blue: 22 / 255, opacity: 1))
+    XCTAssertEqual(Color.metroSecondaryOrange,
+                   Color(.sRGB, red: 250 / 255, green: 70 / 255, blue: 22 / 255, opacity: 1))
     }
 
     func testMetroSecondaryYellow() {
@@ -72,7 +73,8 @@ class ColorExtensionTests: XCTestCase {
 
     func testMetroSecondaryLightPurple() {
     // Secondary palette Light Purple Pantone 265c from Brand and Style Guidelines 3/2018
-    XCTAssertEqual(Color.metroSecondaryLightPurple, Color(.sRGB, red: 144 / 255, green: 88 / 255, blue: 205 / 255, opacity: 1))
+    XCTAssertEqual(Color.metroSecondaryLightPurple,
+                   Color(.sRGB, red: 144 / 255, green: 88 / 255, blue: 205 / 255, opacity: 1))
     }
 
     func testMetroSecondaryPurple() {
@@ -97,7 +99,8 @@ class ColorExtensionTests: XCTestCase {
 
     func testMetroSecondaryGreen() {
     // Secondary palette Green Pantone 575c from Brand and Style Guidelines 3/2018
-    XCTAssertEqual(Color.metroSecondaryGreen, Color(.sRGB, red: 103 / 255, green: 130 / 255, blue: 58 / 255, opacity: 1))
+    XCTAssertEqual(Color.metroSecondaryGreen,
+                   Color(.sRGB, red: 103 / 255, green: 130 / 255, blue: 58 / 255, opacity: 1))
     }
 
     func testMetroSecondaryYellowGreen() {
@@ -112,16 +115,19 @@ class ColorExtensionTests: XCTestCase {
 
     func testMetroSecondaryBrightOceanGreen() {
     // Secondary palette Bright Ocean Green Pantone 3262 from Brand and Style Guidelines 3/2018
-    XCTAssertEqual(Color.metroSecondaryBrightOceanGreen, Color(.sRGB, red: 0, green: 191 / 255, blue: 179 / 255, opacity: 1))
+    XCTAssertEqual(Color.metroSecondaryBrightOceanGreen,
+                   Color(.sRGB, red: 0, green: 191 / 255, blue: 179 / 255, opacity: 1))
     }
 
     func testMetroStationBrown() {
     // Metro Station Brown (Pantone 448 CVC)
-        XCTAssertEqual(Color.metroStationBrown, Color(.sRGB, red: 74 / 255, green: 65 / 255, blue: 42 / 255, opacity: 1))
+        XCTAssertEqual(Color.metroStationBrown,
+                       Color(.sRGB, red: 74 / 255, green: 65 / 255, blue: 42 / 255, opacity: 1))
     }
 
     func testMetroStationLightBrown() {
     // Metro Station Light Brown (Pantone Warm Gray 10 C)
-        XCTAssertEqual(Color.metroStationLightBrown, Color(.sRGB, red: 121 / 255, green: 110 / 255, blue: 101 / 255, opacity: 1))
+        XCTAssertEqual(Color.metroStationLightBrown,
+                       Color(.sRGB, red: 121 / 255, green: 110 / 255, blue: 101 / 255, opacity: 1))
     }
 }

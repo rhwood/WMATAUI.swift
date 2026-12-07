@@ -24,9 +24,11 @@ public struct WMATAUI {
             .font(.metroFont(style, factor: factor))
     }
 
-    /// Get a color dot sized for the given text style with a smaller text within it. This really works only for one or two character strings.
+    /// Get a color dot sized for the given text style with a smaller text within it.
+    /// This really works only for one or two character strings.
     ///
-    /// To get a roundel where the line code text size matches the style size, use a factor of `1 / 0.7` or `1.42857142857`.
+    /// To get a roundel where the line code text size matches the style size,
+    /// use a factor of `1 / 0.7` or `1.42857142857`.
     /// - Parameters:
     ///    - text: The text to display.
     ///    - color: The color of the dot.
@@ -37,7 +39,11 @@ public struct WMATAUI {
     @available(iOS 14.0, *)
     @available(macCatalyst 14.0, *)
     @available(macOS 11.0, *)
-    public static func roundel<S: StringProtocol>(text: S, color: Color, textColor: Color, style: Font.TextStyle, factor: CGFloat = 1.0) -> some View {
+    public static func roundel<S: StringProtocol>(text: S,
+                                                  color: Color,
+                                                  textColor: Color,
+                                                  style: Font.TextStyle,
+                                                  factor: CGFloat = 1.0) -> some View {
         WMATAUI.roundel(view: Text(text),
                         color: color,
                         textColor: textColor,
@@ -59,7 +65,11 @@ public struct WMATAUI {
     @available(iOS 14.0, *)
     @available(macCatalyst 14.0, *)
     @available(macOS 11.0, *)
-    public static func roundel(image: Image, color: Color, textColor: Color, style: Font.TextStyle, factor: CGFloat = 1.0) -> some View {
+    public static func roundel(image: Image,
+                               color: Color,
+                               textColor: Color,
+                               style: Font.TextStyle,
+                               factor: CGFloat = 1.0) -> some View {
         WMATAUI.roundel(view: image,
                         color: color,
                         textColor: textColor,
@@ -70,19 +80,26 @@ public struct WMATAUI {
 
     /// Get a color dot sized for the given view. This really works only for symbols or one or two character strings.
     ///
-    /// To get a roundel where the line code text size matches the style size, use a factor of `2.0` when using the default contentFactor or of `1 / contentFactor` for other size.
+    /// To get a roundel where the line code text size matches the style size, use a factor of `2.0`
+    /// when using the default contentFactor or of `1 / contentFactor` for other size.
     /// - Parameters:
     ///    - view: The view to display.
     ///    - color: The color of the dot.
     ///    - textColor: The color of the text in the dot.
     ///    - style: The style to match.
     ///    - factor: Optional factor to multiply the point size of the style by; defaults to `1.0`.
-    ///    - contentFactor: Optional factor to multiply the size of the image or text inside the roundel by; defaults to `0.5`.
+    ///    - contentFactor: Optional factor to multiply the size of the image or text inside the roundel by;
+    ///      defaults to `0.5`.
     /// - Returns: A circle in in the given color sized to match the text style with the given view in a smaller size.
     @available(iOS 14.0, *)
     @available(macCatalyst 14.0, *)
     @available(macOS 11.0, *)
-    private static func roundel<Content: View>(view: Content, color: Color, textColor: Color, style: Font.TextStyle, factor: CGFloat = 1.0, contentFactor: CGFloat = 0.5) -> some View {
+    private static func roundel<Content: View>(view: Content,
+                                               color: Color,
+                                               textColor: Color,
+                                               style: Font.TextStyle,
+                                               factor: CGFloat = 1.0,
+                                               contentFactor: CGFloat = 0.5) -> some View {
         ZStack {
             WMATAUI.dot(color: color, style: style, factor: factor)
             view

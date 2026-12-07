@@ -48,7 +48,8 @@ public extension Line {
     }
 
     /// The text color (white or black) that contrasts with the line color.
-    /// These colors match the colors used by WMATA on their public maps, but do not match the colors used by Apple in Maps.
+    /// These colors match the colors used by WMATA on their public maps,
+    /// but do not match the colors used by Apple in Maps.
     var textColor: Color {
         switch self {
         case .red, .blue, .green:
@@ -74,7 +75,8 @@ public extension Line {
     /// - Parameters:
     ///   - style: The style to match.
     ///   - factor: Optional factor to multiply the point size of the style by; defaults to `1.0`.
-    /// - Returns: A circle in the color of this line sized to match the text style with the line code in a smaller text size.
+    /// - Returns: A circle in the color of this line sized to match the text style
+    ///   with the line code in a smaller text size.
     @available(iOS 14.0, *)
     @available(macCatalyst 14.0, *)
     @available(macOS 11.0, *)

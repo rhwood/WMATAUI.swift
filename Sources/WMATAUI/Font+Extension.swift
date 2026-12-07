@@ -21,14 +21,16 @@ public extension Font {
     @available(macCatalyst 14.0, *)
     @available(macOS 11.0, *)
     static func metroFont(_ style: Font.TextStyle, factor: CGFloat = 1.0) -> Font {
-        metroFont(size: WMATAUIFont.preferredFont(forTextStyle: .with(textStyle: style)).pointSize * factor, relativeTo: style)
+        metroFont(size: WMATAUIFont.preferredFont(forTextStyle: .with(textStyle: style)).pointSize * factor,
+                  relativeTo: style)
     }
 
     /// The WMATA standard font with the given size. The WMATA style guide stipulates the use of Helvetica Neue.
     /// Note that station signage uses multiple variations of Helvetica for different signage.
     /// - Parameters:
     ///   - size: The font size.
-    ///   - relativeTo: Style the font size resizes relative to when user overrides system default sizes; defaults to `.body`.
+    ///   - relativeTo: Style the font size resizes relative to when user overrides system default sizes;
+    ///     defaults to `.body`.
     /// - Returns: The WMATA standard font in the given size.
     @available(iOS 14.0, *)
     @available(macCatalyst 14.0, *)

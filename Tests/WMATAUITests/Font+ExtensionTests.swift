@@ -16,9 +16,11 @@ final class FontExtensionTests: XCTestCase {
         #if os(tvOS)
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.largeTitle), WMATAUIFont.TextStyle.title1)
         #else
-        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.largeTitle), WMATAUIFont.TextStyle.largeTitle)
+        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.largeTitle),
+                       WMATAUIFont.TextStyle.largeTitle)
         #endif
-        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.subheadline), WMATAUIFont.TextStyle.subheadline)
+        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.subheadline),
+                       WMATAUIFont.TextStyle.subheadline)
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.title), WMATAUIFont.TextStyle.title1)
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.title2), WMATAUIFont.TextStyle.title2)
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.title3), WMATAUIFont.TextStyle.title3)
