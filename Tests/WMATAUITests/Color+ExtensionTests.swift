@@ -102,7 +102,7 @@ class ColorExtensionTests: XCTestCase {
 
     func testMetroSecondaryYellowGreen() {
     // Secondary palette Yellow Green Pantone 390 from Brand and Style Guidelines 3/2018
-    XCTAssertEqual(Color.metroSecondaryYellowGreen, Color(.sRGB, red: 181, green: 189 / 255, blue: 0, opacity: 1))
+    XCTAssertEqual(Color.metroSecondaryYellowGreen, Color(.sRGB, red: 181 / 255, green: 189 / 255, blue: 0, opacity: 1))
     }
 
     func testMetroSecondaryOceanGreen() {

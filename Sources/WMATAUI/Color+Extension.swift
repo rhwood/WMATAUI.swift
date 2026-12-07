@@ -49,7 +49,7 @@ public extension Color {
     /// Secondary palette Green (Pantone 575c)
     static let metroSecondaryGreen = Color(.sRGB, red: 103 / 255, green: 130 / 255, blue: 58 / 255, opacity: 1)
     /// Secondary palette Yellow Green (Pantone 390)
-    static let metroSecondaryYellowGreen = Color(.sRGB, red: 181, green: 189 / 255, blue: 0, opacity: 1)
+    static let metroSecondaryYellowGreen = Color(.sRGB, red: 181 / 255, green: 189 / 255, blue: 0, opacity: 1)
     /// Secondary palette Ocean Green (Pantone 7712)
     static let metroSecondaryOceanGreen = Color(.sRGB, red: 0, green: 133 / 255, blue: 155 / 255, opacity: 1)
     /// Secondary palette Bright Ocean Green (Pantone 3262)
