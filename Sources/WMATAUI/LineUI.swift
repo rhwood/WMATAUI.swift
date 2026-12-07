@@ -85,7 +85,7 @@ public extension Line {
     }
 }
 
-/// Conformance with ``Comparable``.
+/// Conformance with `Comparable`.
 extension Line: @retroactive Comparable {
 
     /// Sort an array of ``Line`` by the order shown in the Metrorail map legend.

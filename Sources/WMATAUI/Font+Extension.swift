@@ -29,7 +29,7 @@ public extension Font {
     /// Note that station signage uses multiple variations of Helvetica for different signage.
     /// - Parameters:
     ///   - size: The font size.
-    ///   - relativeTo: Style the font size resizes relative to when user overrides system default sizes;
+    ///   - style: Style the font size resizes relative to when user overrides system default sizes;
     ///     defaults to `.body`.
     /// - Returns: The WMATA standard font in the given size.
     @available(iOS 14.0, *)
