@@ -42,7 +42,13 @@ final class LinesUITests: XCTestCase {
         XCTAssertEqual(try dot.inspect().image(0).foregroundColor(), .metrorailRed)
         XCTAssertEqual(try dot.inspect().image(0).actualImage().name(), "circle.fill")
     }
-    
+
+    func testDotDefaultFactor() throws {
+        let dot = Line.blue.dot(style: .body)
+        XCTAssertEqual(try dot.inspect().image().foregroundColor(), .metrorailBlue)
+        XCTAssertEqual(try dot.inspect().image().font(), .metroFont(.body, factor: 0.9))
+    }
+
     func testDotSize() throws {
         let dot = Line.red.dot(style: .headline, factor: 1.0)
 #if targetEnvironment(macCatalyst) // macCatalyst builds as if iOS without this target environment
@@ -99,11 +105,33 @@ final class LinesUITests: XCTestCase {
         XCTAssertEqual(try text.attributes().foregroundColor(), Line.red.textColor)
     }
 
+    func testRoundelFactor() throws {
+        let roundel = Line.yellow.roundel(style: .body, factor: 2.0)
+        let zStack = try roundel.inspect().zStack()
+        XCTAssertEqual(try zStack.image(0).foregroundColor(), .metrorailYellow)
+        XCTAssertEqual(try zStack.image(0).font(), .metroFont(.body, factor: 2.0))
+        let text = try zStack.text(1)
+        XCTAssertEqual(try text.string(), "Y")
+        XCTAssertEqual(try text.attributes().foregroundColor(), .black)
+        XCTAssertEqual(try text.attributes().font(), .metroFont(.body, factor: 0.7 * 2.0).bold())
+    }
+
     func testComparable() {
         let unsorted: [Line] = [.yellow, .silver, .red]
         XCTAssertNotEqual(unsorted, unsorted.sorted())
         XCTAssertEqual([.red, .yellow, .silver], unsorted.sorted())
         XCTAssertEqual([.silver, .yellow, .red], unsorted.sorted(by: >))
+    }
+
+    func testComparableIsIrreflexive() {
+        for line in Line.allCases {
+            XCTAssertFalse(line < line)
+        }
+    }
+
+    func testComparableSortsAllCasesInMapOrder() {
+        XCTAssertEqual(Line.allCases.reversed().sorted(), Line.allCases)
+        XCTAssertEqual(Line.allCases.shuffled().sorted(), Line.allCases)
     }
 }
 
