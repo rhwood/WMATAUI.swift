@@ -7,6 +7,6 @@ WMATAUI is a companion to (and depends upon) [WMATA.swift](https://emma-k-alexan
 ## Topics
 
 ### Color
-This library includes extensions to ``Color`` that encode the WMATA branding colors.
-- ``Color``
-- ``LineUI``
+This library includes extensions to ``SwiftUICore/Color`` that encode the WMATA branding colors.
+- ``SwiftUICore/Color``
+- ``WMATA/Line``

@@ -48,7 +48,8 @@ public extension Line {
     }
 
     /// The text color (white or black) that contrasts with the line color.
-    /// These colors match the colors used by WMATA on their public maps, but do not match the colors used by Apple in Maps.
+    /// These colors match the colors used by WMATA on their public maps,
+    /// but do not match the colors used by Apple in Maps.
     var textColor: Color {
         switch self {
         case .red, .blue, .green:
@@ -63,7 +64,6 @@ public extension Line {
     ///   - style: The style to match.
     ///   - factor: Optional factor to multiply the point size of the style by, defaults to 0.9.
     /// - Returns: A circle in in the color of this line sized to match the text style.
-    @available(macOS 11.0, iOS 14.0, *)
     func dot(style: Font.TextStyle, factor: CGFloat = 0.9) -> some View {
         WMATAUI.dot(color: self.color, style: style, factor: factor)
     }
@@ -74,37 +74,31 @@ public extension Line {
     /// - Parameters:
     ///   - style: The style to match.
     ///   - factor: Optional factor to multiply the point size of the style by; defaults to `1.0`.
-    /// - Returns: A circle in the color of this line sized to match the text style with the line code in a smaller text size.
-    @available(iOS 14.0, *)
-    @available(macCatalyst 14.0, *)
-    @available(macOS 11.0, *)
+    /// - Returns: A circle in the color of this line sized to match the text style
+    ///   with the line code in a smaller text size.
     func roundel(style: Font.TextStyle, factor: CGFloat = 1.0) -> some View {
         WMATAUI.roundel(text: self.newStyle, color: self.color, textColor: self.textColor, style: style, factor: factor)
     }
 }
 
-/// Conformance with ``Comparable``.
+/// Conformance with `Comparable`.
 extension Line: @retroactive Comparable {
-    
+
     /// Sort an array of ``Line`` by the order shown in the Metrorail map legend.
     public static func < (lhs: Line, rhs: Line) -> Bool {
-        allCases.firstIndex(of: lhs)! < allCases.firstIndex(of: rhs)!
+        // a line missing from allCases sorts last instead of crashing
+        (allCases.firstIndex(of: lhs) ?? allCases.endIndex) < (allCases.firstIndex(of: rhs) ?? allCases.endIndex)
     }
 }
 
-@available(iOS 14.0, *)
-@available(macCatalyst 14.0, *)
-@available(macOS 11.0, *)
-struct Line_Preview: PreviewProvider {
-    static var previews: some View {
-        let style = Font.TextStyle.largeTitle
-        VStack {
-            ForEach(Line.allCases, id: \.rawValue) { line in
-                HStack {
-                    line.roundel(style: style)
-                    Text(line.name)
-                        .font(.metroFont(style))
-                }
+#Preview {
+    let style = Font.TextStyle.largeTitle
+    VStack {
+        ForEach(Line.allCases, id: \.rawValue) { line in
+            HStack {
+                line.roundel(style: style)
+                Text(line.name)
+                    .font(.metroFont(style))
             }
         }
     }

@@ -2,8 +2,6 @@ import XCTest
 import SwiftUI
 @testable import WMATAUI
 
-@available(iOS 14.0, *)
-@available(macCatalyst 14.0, *)
 final class FontExtensionTests: XCTestCase {
 
     func testWith() {
@@ -16,11 +14,23 @@ final class FontExtensionTests: XCTestCase {
         #if os(tvOS)
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.largeTitle), WMATAUIFont.TextStyle.title1)
         #else
-        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.largeTitle), WMATAUIFont.TextStyle.largeTitle)
+        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.largeTitle),
+                       WMATAUIFont.TextStyle.largeTitle)
         #endif
-        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.subheadline), WMATAUIFont.TextStyle.subheadline)
+        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.subheadline),
+                       WMATAUIFont.TextStyle.subheadline)
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.title), WMATAUIFont.TextStyle.title1)
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.title2), WMATAUIFont.TextStyle.title2)
         XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.title3), WMATAUIFont.TextStyle.title3)
     }
+
+    #if os(visionOS)
+    // extraLargeTitle and extraLargeTitle2 exist only on visionOS and fall back to body
+    func testWithFallsBackToBody() {
+        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.extraLargeTitle),
+                       WMATAUIFont.TextStyle.body)
+        XCTAssertEqual(WMATAUIFont.TextStyle.with(textStyle: Font.TextStyle.extraLargeTitle2),
+                       WMATAUIFont.TextStyle.body)
+    }
+    #endif
 }

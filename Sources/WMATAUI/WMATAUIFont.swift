@@ -16,18 +16,15 @@ public typealias WMATAUIFont = UIFont
 #endif
 import SwiftUI
 
-/// Extension of ``WMATAUIFont.TextStyle``
-@available(macOS 11.0, *)
+/// Extension of `WMATAUIFont.TextStyle`
 public extension WMATAUIFont.TextStyle {
 
-    // rule triggered by tvOS macro, so disabling
-    // swiftlint:disable cyclomatic_complexity
-    /// Convert a Font.TextStyle to a ``NSFont.TextStyle`` (on macOS) or ``UIFont.TextStyle``
+    /// Convert a `Font.TextStyle` to a `NSFont.TextStyle` (on macOS) or `UIFont.TextStyle`
     /// (on everything else including macOS Catalyst).
     ///
-    /// Note that on tvOS, this converts ``Font.TextStyle.largeTitle`` the same as ``Font.TextStyle.title``.
-    /// - Parameter textStyle: the ``Font.TextStyle`` to convert.
-    /// - Returns: The corresponding ``WMATAUIFont.TextStyle`` for the given textStyle.
+    /// Note that on tvOS, this converts `Font.TextStyle.largeTitle` the same as `Font.TextStyle.title`.
+    /// - Parameter textStyle: the `Font.TextStyle` to convert.
+    /// - Returns: The corresponding `WMATAUIFont.TextStyle` for the given textStyle.
     static func with(textStyle: Font.TextStyle) -> WMATAUIFont.TextStyle {
         let style: WMATAUIFont.TextStyle
 
