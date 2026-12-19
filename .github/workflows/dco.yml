@@ -10,6 +10,7 @@ permissions: {}
 
 jobs:
   check:
+    name: DCO
     runs-on: ubuntu-latest
     permissions:
       contents: read
