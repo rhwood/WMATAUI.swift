@@ -27,8 +27,8 @@ jobs:
       - name: 'Dependency Review'
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
-          # Only fail on dependencies shipped to consumers, not development or unknown scopes.
-          fail-on-scopes: runtime
+          # Fail on runtime and development dependencies, but not unknown scopes.
+          fail-on-scopes: runtime, development
           # Permissive licenses compatible with distributing this package under Apache-2.0.
           # Packages whose license GitHub can't detect are reported but don't fail the check.
           allow-licenses: >-
