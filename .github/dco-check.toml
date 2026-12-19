@@ -1,0 +1,9 @@
+# Configuration for KineticCafe/actions-dco (.github/workflows/dco.yml).
+# Read from the default branch, so changes take effect after they merge to main.
+# Reference: https://github.com/KineticCafe/actions-dco/blob/main/dco-check-example.toml
+
+[bots]
+# Require sign-offs from every bot except those listed in `allow`.
+policy = "none"
+# Bots already in use in this repository.
+allow = ["dependabot[bot]"]
