@@ -75,4 +75,7 @@ DocC builds with no warnings; keep it that way. When writing ``` ``symbol`` ``` 
 
 - Never commit to `main`. Create a feature branch first. Changes land through PRs.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `chore:`, `chore(deps):`).
+- Every commit in a PR needs a DCO `Signed-off-by:` trailer from a human (`git commit -s`), checked by
+  `.github/workflows/dco.yml` and configured in `.github/dco-check.toml`. Only bots listed in `bots.allow` are
+  exempt. AI agents must never add their own `Signed-off-by:`; the check rejects those commits.
 - Dependabot handles dependency updates. Avoid hand-editing `Package.resolved` or pinned action SHAs.
