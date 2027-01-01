@@ -7,6 +7,8 @@ Thank you for your interest in contributing! Bug reports, feature requests, and 
 Open an [issue](https://github.com/rhwood/WMATAUI.swift/issues) describing the problem or request. For bugs,
 include the platform and OS version, the Xcode or Swift version, and the steps to reproduce.
 
+Don't report security vulnerabilities in public issues. Follow the [security policy](SECURITY.md) instead.
+
 ## Developer Certificate of Origin
 
 This project uses the [Developer Certificate of Origin](DCO.txt) (DCO) version 1.1. By contributing, you certify
