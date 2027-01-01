@@ -1,52 +1,104 @@
-import XCTest
 import SwiftUI
+import Testing
 #if !os(macOS)
 import UIKit
 #endif
-import WMATA
 import ViewInspector
+import WMATA
+import XCTest
 @testable import WMATAUI
 
-final class LinesUITests: XCTestCase {
+struct LinesUITests {
 
-    func testNewStyle() {
-        XCTAssertEqual(Line.red.newStyle, "R")
-        XCTAssertEqual(Line.orange.newStyle, "O")
-        XCTAssertEqual(Line.blue.newStyle, "B")
-        XCTAssertEqual(Line.green.newStyle, "G")
-        XCTAssertEqual(Line.yellow.newStyle, "Y")
-        XCTAssertEqual(Line.silver.newStyle, "S")
+    @Test(arguments: [
+        (Line.red, "R"),
+        (Line.orange, "O"),
+        (Line.blue, "B"),
+        (Line.green, "G"),
+        (Line.yellow, "Y"),
+        (Line.silver, "S")
+    ])
+    func newStyle(line: Line, expected: String) {
+        #expect(line.newStyle == expected)
     }
 
-    func testColor() {
-        XCTAssertEqual(Line.red.color, .metrorailRed)
-        XCTAssertEqual(Line.orange.color, .metrorailOrange)
-        XCTAssertEqual(Line.blue.color, .metrorailBlue)
-        XCTAssertEqual(Line.green.color, .metrorailGreen)
-        XCTAssertEqual(Line.yellow.color, .metrorailYellow)
-        XCTAssertEqual(Line.silver.color, .metrorailSilver)
+    @Test(arguments: [
+        (Line.red, Color.metrorailRed),
+        (Line.orange, Color.metrorailOrange),
+        (Line.blue, Color.metrorailBlue),
+        (Line.green, Color.metrorailGreen),
+        (Line.yellow, Color.metrorailYellow),
+        (Line.silver, Color.metrorailSilver)
+    ])
+    func color(line: Line, expected: Color) {
+        #expect(line.color == expected)
     }
 
-    func testTextColor() {
-        XCTAssertEqual(Line.red.textColor, .white)
-        XCTAssertEqual(Line.orange.textColor, .black)
-        XCTAssertEqual(Line.blue.textColor, .white)
-        XCTAssertEqual(Line.green.textColor, .white)
-        XCTAssertEqual(Line.yellow.textColor, .black)
-        XCTAssertEqual(Line.silver.textColor, .black)
+    @Test(arguments: [
+        (Line.red, Color.white),
+        (Line.orange, Color.black),
+        (Line.blue, Color.white),
+        (Line.green, Color.white),
+        (Line.yellow, Color.black),
+        (Line.silver, Color.black)
+    ])
+    func textColor(line: Line, expected: Color) {
+        #expect(line.textColor == expected)
     }
 
-    func testDot() {
+    @MainActor
+    @Test func dot() throws {
         let dot = Line.red.dot(style: .headline, factor: 1.0)
-        XCTAssertEqual(try dot.inspect().image(0).foregroundColor(), .metrorailRed)
-        XCTAssertEqual(try dot.inspect().image(0).actualImage().name(), "circle.fill")
+        #expect(try dot.inspect().image(0).foregroundColor() == .metrorailRed)
+        #expect(try dot.inspect().image(0).actualImage().name() == "circle.fill")
     }
 
-    func testDotDefaultFactor() throws {
+    @MainActor
+    @Test func dotDefaultFactor() throws {
         let dot = Line.blue.dot(style: .body)
-        XCTAssertEqual(try dot.inspect().image().foregroundColor(), .metrorailBlue)
-        XCTAssertEqual(try dot.inspect().image().font(), .metroFont(.body, factor: 0.9))
+        #expect(try dot.inspect().image().foregroundColor() == .metrorailBlue)
+        #expect(try dot.inspect().image().font() == .metroFont(.body, factor: 0.9))
     }
+
+    @MainActor
+    @Test func roundel() throws {
+        let roundel = Line.red.roundel(style: .headline)
+        let text = try roundel.inspect().find(text: Line.red.newStyle)
+        #expect(try text.attributes().foregroundColor() == Line.red.textColor)
+    }
+
+    @MainActor
+    @Test func roundelFactor() throws {
+        let roundel = Line.yellow.roundel(style: .body, factor: 2.0)
+        let zStack = try roundel.inspect().zStack()
+        #expect(try zStack.image(0).foregroundColor() == .metrorailYellow)
+        #expect(try zStack.image(0).font() == .metroFont(.body, factor: 2.0))
+        let text = try zStack.text(1)
+        #expect(try text.string() == "Y")
+        #expect(try text.attributes().foregroundColor() == .black)
+        #expect(try text.attributes().font() == .metroFont(.body, factor: 0.7 * 2.0).bold())
+    }
+
+    @Test func comparable() {
+        let unsorted: [Line] = [.yellow, .silver, .red]
+        #expect(unsorted != unsorted.sorted())
+        #expect([.red, .yellow, .silver] == unsorted.sorted())
+        #expect([.silver, .yellow, .red] == unsorted.sorted(by: >))
+    }
+
+    @Test func comparableIsIrreflexive() {
+        for line in Line.allCases {
+            #expect(!(line < line))
+        }
+    }
+
+    @Test func comparableSortsAllCasesInMapOrder() {
+        #expect(Line.allCases.reversed().sorted() == Line.allCases)
+        #expect(Line.allCases.shuffled().sorted() == Line.allCases)
+    }
+}
+
+final class LinesUIDotSizeTests: XCTestCase {
 
     func testDotSize() throws {
         let dot = Line.red.dot(style: .headline, factor: 1.0)
@@ -94,41 +146,6 @@ final class LinesUITests: XCTestCase {
         )
 
         waitForExpectations(timeout: 1)
-    }
-
-    func testRoundel() throws {
-        let roundel = Line.red.roundel(style: .headline)
-        let text = try roundel.inspect().find(text: Line.red.newStyle)
-        XCTAssertEqual(try text.attributes().foregroundColor(), Line.red.textColor)
-    }
-
-    func testRoundelFactor() throws {
-        let roundel = Line.yellow.roundel(style: .body, factor: 2.0)
-        let zStack = try roundel.inspect().zStack()
-        XCTAssertEqual(try zStack.image(0).foregroundColor(), .metrorailYellow)
-        XCTAssertEqual(try zStack.image(0).font(), .metroFont(.body, factor: 2.0))
-        let text = try zStack.text(1)
-        XCTAssertEqual(try text.string(), "Y")
-        XCTAssertEqual(try text.attributes().foregroundColor(), .black)
-        XCTAssertEqual(try text.attributes().font(), .metroFont(.body, factor: 0.7 * 2.0).bold())
-    }
-
-    func testComparable() {
-        let unsorted: [Line] = [.yellow, .silver, .red]
-        XCTAssertNotEqual(unsorted, unsorted.sorted())
-        XCTAssertEqual([.red, .yellow, .silver], unsorted.sorted())
-        XCTAssertEqual([.silver, .yellow, .red], unsorted.sorted(by: >))
-    }
-
-    func testComparableIsIrreflexive() {
-        for line in Line.allCases {
-            XCTAssertFalse(line < line)
-        }
-    }
-
-    func testComparableSortsAllCasesInMapOrder() {
-        XCTAssertEqual(Line.allCases.reversed().sorted(), Line.allCases)
-        XCTAssertEqual(Line.allCases.shuffled().sorted(), Line.allCases)
     }
 }
 
